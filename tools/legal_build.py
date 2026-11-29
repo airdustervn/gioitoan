@@ -1,6 +1,6 @@
 import html, os
 PUB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')
-EMAIL=os.environ.get('GT_EMAIL','').strip()  # email liên hệ: đặt biến môi trường GT_EMAIL khi chạy để hiện email
+EMAIL=os.environ.get("GT_EMAIL","airdustervn@gmail.com").strip()  # email liên hệ: đặt biến môi trường GT_EMAIL khi chạy để hiện email
 LOGO='''<svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="44" height="44" rx="11" fill="#c8102e"/><rect x="52" y="4" width="44" height="44" rx="11" fill="#f2a900"/><rect x="4" y="52" width="44" height="44" rx="11" fill="#2f7fd8"/><rect x="52" y="52" width="44" height="44" rx="11" fill="#1c1a17"/><g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M26 15v22M15 26h22"/><path d="M63 26h22" stroke="#1c1a17"/><path d="M18 66l16 16M34 66l-16 16"/><path d="M63 74h22"/></g><circle cx="74" cy="64.5" r="4" fill="#fff"/><circle cx="74" cy="83.5" r="4" fill="#fff"/></svg>'''
 CSS='''*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#1c1a17;background:#fbf7ef;line-height:1.65}
 a{color:#c8102e}header{background:#fff;border-bottom:1px solid #e7dcc7}.w{max-width:820px;margin:0 auto;padding:0 20px}
