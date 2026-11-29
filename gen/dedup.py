@@ -29,15 +29,17 @@ def parts(fn,seed,seen):
         res.append([nm,flat[i:i+len(qs)]]);i+=len(qs)
     return res,d
 def intl_build(gens,mc,seed,nmc,nopen,mcopts,seen,key="q"):
-    out=[];tk=set();t=0
-    while len(out)<nmc+nopen and t<200:
-        r=random.Random(seed*1000+t);t+=1
+    # Mỗi đề: không lặp lại cùng một "dạng câu" (văn bản bỏ số). Chỉ khi hết dạng mới cho lặp tối đa 2 lần.
+    import re as _re
+    tpl=lambda q:_re.sub(r"\s+"," ",_re.sub(r"\b[a-zđ]\b","v",_re.sub(r"\d+([.,]\d+)?","#",str(q.get("vi") or q.get("q")).lower()))).strip()
+    out=[];tk={};t=0
+    while len(out)<nmc+nopen and t<240:
+        r=random.Random(seed*1000+t);t+=1;lim=1 if t<=160 else 2
         for q in gens(r):
-            k=q["vi"][:18]
-            if k in tk or H(q[key]) in seen: continue
-            tk.add(k);seen.add(H(q[key]));out.append(q)
+            k=tpl(q)
+            if tk.get(k,0)>=lim or H(q[key]) in seen: continue
+            tk[k]=tk.get(k,0)+1;seen.add(H(q[key]));out.append(q)
             if len(out)>=nmc+nopen: break
-        if t>3: tk=set()  # allow template reuse with new numbers once templates exhausted
     rr=random.Random(seed)
     res=[mc(rr,q,mcopts) for q in out[:nmc]]
     for q in out[nmc:]:
