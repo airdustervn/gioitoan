@@ -143,7 +143,7 @@ for p in PAGES:
 logo_svg = LOGO.replace('class="logo-mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', "")
 open(os.path.join(ROOT, "favicon.svg"), "w").write(logo_svg)
 # sitemap + robots
-LEGAL = ("chinh-sach-bao-mat", "dieu-khoan", "chinh-sach-thanh-toan", "chinh-sach-hoan-tien", "giai-quyet-khieu-nai", "chinh-sach-gia", "dieu-kien-cung-cap-dich-vu")
+LEGAL = ("chinh-sach-bao-mat", "dieu-khoan", "chinh-sach-thanh-toan", "chinh-sach-hoan-tien", "giai-quyet-khieu-nai", "chinh-sach-gia", "dieu-kien-cung-cap-dich-vu", "thong-tin-chu-quan", "quyen-va-nghia-vu", "phuong-thuc-cung-cap-dich-vu", "cham-dut-dich-vu", "cong-khai-thong-tin")
 urls = [("", "daily", "1.0")] + [(p[0], "weekly", "0.8") for p in PAGES] + [(x, "yearly", "0.2") for x in LEGAL]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u, c, pr in urls) + "</urlset>\n"
