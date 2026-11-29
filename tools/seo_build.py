@@ -94,6 +94,10 @@ PAGES.append(("luyen-thi-violympic", "Luyện thi Violympic Toán lớp 1–9 �
 PAGES.append(("luyen-thi-kangaroo", "Luyện thi Kangaroo (IKMC) – đề mô phỏng 37 chủ đề lớp 5",
   "Luyện thi Toán Kangaroo IKMC", "Luyện thi Kangaroo IKMC online: đề mô phỏng 30 câu theo 37 chủ đề, chấm điểm đúng luật Kangaroo (30 điểm khởi đầu, trừ 1/4 khi sai), có lời giải.",
   "Đề mô phỏng kỳ thi Toán Kangaroo quốc tế (IKMC) dành cho học sinh tiểu học, bao phủ đủ 37 chủ đề thường gặp: logic, hình học, đếm, quy luật, xúc xắc, khối lập phương… Điểm được tính đúng như thi thật.", "", "kangaroo", "đề thi kangaroo lớp 5, IKMC, luyện thi kangaroo"))
+PAGES.append(("luyen-thi-ioe", "Luyện thi IOE tiếng Anh lớp 1–12 – đề tự luyện, cấp trường, cấp tỉnh, quốc gia",
+  "Luyện thi IOE tiếng Anh các cấp", "Luyện thi IOE (Olympic tiếng Anh trên Internet) online lớp 1–12: đề tự luyện, cấp trường, cấp xã/phường, cấp tỉnh, cấp quốc gia. 30 phút như thi thật, chấm điểm ngay, giải thích tiếng Việt.",
+  "Đề luyện IOE theo từng lớp và từng cấp thi, gồm đủ các dạng thường gặp: chọn từ khác loại, điền chữ cái còn thiếu, sắp xếp chữ cái, chọn đáp án đúng, phát âm – trọng âm, dạng đúng của từ và đọc hiểu. Mỗi cấp có 20 đề cố định và đề ngẫu nhiên không giới hạn; câu hỏi tự soạn theo dạng đề IOE, không chép đề gốc.",
+  f'<div class="card"><h2>Các cấp thi</h2>{lst([("Vòng tự luyện", "3 bài × 10 câu"), ("Cấp trường", "40 câu · 30 phút"), ("Cấp xã/phường", "40 câu · 30 phút"), ("Cấp tỉnh/thành phố", "40 câu · 30 phút"), ("Cấp quốc gia", "40 câu · 30 phút · khó nhất")])}</div>', "ioe", "luyện thi ioe, đề thi ioe lớp 3, đề thi ioe lớp 5, đề thi ioe cấp trường, đề thi ioe cấp tỉnh, ioe tiếng anh"))
 # 7–9. theo cấp
 for slug, t, h, dsc, lead, hs, kw in [
   ("luyen-toan-tieu-hoc", "Luyện toán tiểu học lớp 1–5 online – bài tập theo dạng có lời giải", "Luyện toán tiểu học lớp 1–5",
