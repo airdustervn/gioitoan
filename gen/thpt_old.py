@@ -7,7 +7,7 @@ def sb(n): return str(n).translate(SUB)
 def paper(seed):
     g=G(seed); Q=[]; A=Q.append
     # 1 counting
-    n=g.i(5,45);k=g.c([2,3,4]);vv=g.i(0,2)
+    n=g.i(5,80);k=g.c([2,3,4,5]);vv=g.i(0,2)
     if vv==0: A(g.MC("Tổ hợp","Hoán vị – chỉnh hợp",f"Có bao nhiêu cách chọn {k} học sinh từ {n} học sinh và xếp thành một hàng dọc?",str(math.perm(n,k)),[str(math.comb(n,k)),str(n**k),str(math.perm(n,k-1))],"Chọn có thứ tự: chỉnh hợp.",[f"A({n}, {k}) = {math.perm(n,k)}."],"Có thứ tự → chỉnh hợp; không thứ tự → tổ hợp."))
     elif vv==1: A(g.MC("Tổ hợp","Hoán vị – chỉnh hợp",f"Một câu lạc bộ có {n} thành viên. Có bao nhiêu cách bầu ra {k} người giữ {k} chức vụ khác nhau?",str(math.perm(n,k)),[str(math.comb(n,k)),str(n**k),str(math.perm(n,k-1))],"Mỗi chức vụ khác nhau nên có thứ tự.",[f"A({n}, {k}) = {math.perm(n,k)}."],"Chức vụ khác nhau → chỉnh hợp."))
     else: A(g.MC("Tổ hợp","Tổ hợp",f"Có bao nhiêu cách chọn ra {k} học sinh từ một nhóm {n} học sinh để đi trực nhật (không phân biệt thứ tự)?",str(math.comb(n,k)),[str(math.perm(n,k)),str(n*k),str(math.comb(n,k-1)) if math.comb(n,k-1)!=math.comb(n,k) else str(math.comb(n,k)+1)],"Không thứ tự: tổ hợp.",[f"C({n}, {k}) = {math.comb(n,k)}."],"Không thứ tự → tổ hợp."))
@@ -24,7 +24,7 @@ def paper(seed):
     c=g.i(1,15);e=g.i(2,9);f0=g.i(1,9)
     A(g.MC("Đại số","Tiệm cận",f"Tiệm cận đứng của đồ thị hàm số y = ({e}x + {f0})/(x − {c}) là",f"x = {c}",[f"y = {e}",f"x = −{c}",f"y = {c}"],"Nghiệm của mẫu.",[f"x − {c} = 0 ⇔ x = {c} (tử khác 0)."],"Tiệm cận đứng có dạng x = …"))
     # 6 giao điểm trục hoành
-    kk=g.c([1,2,3]);M=2*kk**3;m=g.i(-M-5,M+5)
+    kk=g.i(1,6);M=2*kk**3;m=g.i(-M-5,M+5)
     nr=3 if -M<m<M else (2 if abs(m)==M else 1)
     A(g.MC("Đại số","Tương giao",f"Số giao điểm của đồ thị y = x³ − {3*kk*kk}x{sg(m) if m else ''} với trục hoành là",str(nr),[str(x) for x in (0,1,2,3) if x!=nr],"So sánh giá trị cực đại và cực tiểu với 0.",[f"yCĐ = y(−{kk}) = {vn(M+m)}, yCT = y({kk}) = {vn(m-M)}.",f"Số giao điểm: {nr}."],"yCĐ · yCT < 0 ⇒ 3 giao điểm."))
     # 7 log rule
@@ -41,15 +41,20 @@ def paper(seed):
     bb=g.c([2,3,5]);r=g.i(1,4);s_=g.i(1,60)
     A(g.MC("Đại số","Phương trình lôgarit",f"Nghiệm của phương trình log_{bb}(x − {s_}) = {r} là",f"x = {bb**r+s_}",[f"x = {bb**r-s_}",f"x = {bb*r+s_}",f"x = {bb**r}"],f"x − {s_} = {bb}^{r}.",[f"x − {s_} = {bb**r} ⇒ x = {bb**r+s_}."],"Kiểm tra điều kiện x > "+str(s_)+"."))
     # 11 nguyên hàm
-    k=g.i(3,12);cc=g.i(1,20);cs=f"{cc}" if cc>1 else ""
+    k=g.i(3,20);cc=g.i(1,50);cs=f"{cc}" if cc>1 else ""
     if g.i(0,1): A(g.MC("Đại số","Nguyên hàm",f"Họ nguyên hàm của f(x) = {k}x{sp(k-1)} + {cs}sin x là",f"x{sp(k)} − {cs}cos x + C",[f"x{sp(k)} + {cs}cos x + C",f"{k}x{sp(k)} − {cs}cos x + C",f"{k*(k-1)}x{sp(k-2)} + {cs}cos x + C"],"Nguyên hàm từng hạng tử.",[f"∫{k}x{sp(k-1)}dx = x{sp(k)}; ∫{cs}sin x dx = −{cs}cos x."],"Nguyên hàm của sin x là −cos x."))
     else: A(g.MC("Đại số","Nguyên hàm",f"Họ nguyên hàm của f(x) = {k}x{sp(k-1)} + {cs}cos x là",f"x{sp(k)} + {cs}sin x + C",[f"x{sp(k)} − {cs}sin x + C",f"{k}x{sp(k)} + {cs}sin x + C",f"{k*(k-1)}x{sp(k-2)} − {cs}sin x + C"],"Nguyên hàm từng hạng tử.",[f"∫{k}x{sp(k-1)}dx = x{sp(k)}; ∫{cs}cos x dx = {cs}sin x."],"Kiểm tra bằng đạo hàm."))
     # 12 tích phân tính chất
     a1=g.i(1,15);b1=g.i(1,15);ka=g.i(2,4)
     A(g.MC("Đại số","Tích phân",f"Biết ∫₀¹ f(x)dx = {a1} và ∫₀¹ g(x)dx = {b1}. Khi đó ∫₀¹ [{ka}f(x) − g(x)]dx bằng",vn(ka*a1-b1),[vn(a1-b1),vn(ka*a1+b1),vn(ka*(a1-b1))],"Tích phân tuyến tính.",[f"{ka} × {a1} − {b1} = {ka*a1-b1}."],"Tách tổng, đưa hằng số ra ngoài."))
     # 13 tích phân đơn giản
-    u=g.i(2,15);cc=g.i(1,20);val=u*u+cc*u
-    A(g.MC("Đại số","Tích phân",f"∫₀^{u} (2x + {cc})dx bằng",str(val),[str(u*u),str(2*u+cc),str(val+cc)],f"Nguyên hàm x² + {cc}x.",[f"({u}² + {cc}·{u}) − 0 = {val}."],"F(b) − F(a)."))
+    vt=g.i(0,2);lo=g.i(0,6) if vt else 0;u=g.i(lo+1,lo+15) if vt else g.i(2,15);cc=g.i(1,40) if vt else g.i(1,20)
+    if vt<2:
+        val=u*u-lo*lo+cc*(u-lo)
+        A(g.MC("Đại số","Tích phân",f"∫{sb(lo)}^{u} (2x + {cc})dx bằng",str(val),[str(u*u-lo*lo),str(2*u+cc),str(val+cc)],f"Nguyên hàm x² + {cc}x.",[f"({u}² + {cc}·{u}) − ({lo}² + {cc}·{lo}) = {val}."],"F(b) − F(a)."))
+    else:
+        val=u**3-lo**3+cc*(u-lo)
+        A(g.MC("Đại số","Tích phân",f"∫{sb(lo)}^{u} (3x² + {cc})dx bằng",str(val),[str(u**3-lo**3),str(3*u*u+cc),str(val+cc)],f"Nguyên hàm x³ + {cc}x.",[f"({u}³ + {cc}·{u}) − ({lo}³ + {cc}·{lo}) = {val}."],"F(b) − F(a)."))
     # 14 số phức mô đun
     x,y=g.c([(3,4),(5,12),(8,15),(7,24),(20,21),(9,40),(12,35),(11,60),(28,45),(33,56)]);kk=g.i(1,10);x,y=x*kk,y*kk
     if g.i(0,1): x,y=y,x
@@ -75,7 +80,7 @@ def paper(seed):
     r1=g.i(2,40);h3=3*g.i(1,15)
     A(g.MC("Hình học","Khối nón",f"Thể tích khối nón có bán kính đáy {r1} và chiều cao {h3} bằng",f"{r1*r1*h3//3}π",[f"{r1*r1*h3}π",f"{2*r1*h3}π",f"{r1*h3}π"],"V = πr²h/3.",[f"π × {r1}² × {h3} : 3 = {r1*r1*h3//3}π."],"Nón = 1/3 trụ."))
     # 21 trụ Sxq
-    r2=g.i(2,12);h4=g.i(2,15)
+    r2=g.i(2,40);h4=g.i(2,60)
     A(g.MC("Hình học","Hình trụ",f"Diện tích xung quanh hình trụ có bán kính đáy {r2} và chiều cao {h4} bằng",f"{2*r2*h4}π",[f"{r2*h4}π",f"{r2*r2*h4}π",f"{2*r2*(r2+h4)}π"],"Sxq = 2πrh.",[f"2π × {r2} × {h4} = {2*r2*h4}π."],"Toàn phần mới cộng thêm 2 đáy."))
     # 22 mặt cầu
     R=g.i(2,300)
@@ -113,7 +118,7 @@ def paper(seed):
     a6=g.i(1,99);up=g.i(1,9)
     A(g.MC("Đại số","Tích phân",f"Biết ∫₀^{up} f(x)dx = {a6}. Khi đó ∫₀^{up} [f(x) + 2x]dx bằng",str(a6+up*up),[str(a6+2*up),str(a6+2*up*up),str(2*a6)],f"∫₀^{up} 2x dx = {up*up}.",[f"{a6} + {up*up} = {a6+up*up}."],"Tách tích phân."))
     # 32 số phức nhân
-    a7,b7=g.i(1,6),g.i(1,6);c7,d7=g.c([(1,1),(2,1),(1,2),(1,-1),(2,-1)])
+    a7,b7=g.i(1,15),g.i(1,15);c7,d7=g.c([(1,1),(2,1),(1,2),(1,-1),(2,-1),(3,1),(1,3),(3,-2),(2,3),(1,-3)])
     re_,im_=c7*a7-d7*b7,c7*b7+d7*a7
     A(g.MC("Đại số","Số phức",f"Số phức z = ({c7} {'+' if d7>0 else '−'} {abs(d7) if abs(d7)>1 else ''}i)({a7} + {b7}i) có phần thực bằng",vn(re_),[vn(im_),vn(c7*a7+d7*b7),vn(a7*b7)],"Nhân phân phối, i² = −1.",[f"Phần thực: {c7}·{a7} − ({d7})·{b7} = {vn(re_)}."],"i² = −1."))
     # 33 khoảng cách điểm-mp
@@ -143,7 +148,7 @@ def paper(seed):
     a8=g.i(1,20);h8=3*g.i(1,10)
     A(g.MC("Hình học","Thể tích khối chóp",f"Hình chóp tứ giác đều có cạnh đáy {a8} và chiều cao {h8}. Thể tích khối chóp bằng",str(a8*a8*h8//3),[str(a8*a8*h8),str(a8*a8*h8//3+a8*a8),str(a8*h8)],"Đáy là hình vuông.",[f"{a8}² × {h8} : 3 = {a8*a8*h8//3}."],"Chóp đều: đáy đa giác đều."))
     # 40 lãi kép
-    P=50*g.i(1,10);rr=g.i(5,9);yrs=g.i(2,4)
+    P=10*g.i(5,100);rr=g.i(4,12);yrs=g.i(2,6)
     val=P*(1+rr/100)**yrs
     A(g.MC("Đại số","Lãi kép",f"Gửi {P} triệu đồng, lãi suất {rr}%/năm, lãi nhập gốc. Sau {yrs} năm số tiền cả gốc lẫn lãi (làm tròn đến triệu) là",f"{round(val)} triệu",[f"{round(P*(1+rr*yrs/100))} triệu" if round(P*(1+rr*yrs/100))!=round(val) else f"{round(val)-3} triệu",f"{round(val)+5} triệu",f"{round(P*(1+rr/100))} triệu"],"T = P(1 + r)ⁿ.",[f"{P} × {1+rr/100:.2f}^{yrs} ≈ {val:.2f}."],"Lãi kép khác lãi đơn."))
     # 41 khoảng cách 2 điểm
@@ -166,7 +171,8 @@ def paper(seed):
     A(g.MC("Đại số","Tích phân đổi biến",f"∫₀^{aa} {cm*kk}x{SUPm(kk-1)}·e^(x{SUPm(kk)}) dx bằng",(f"{C_}(e^{ex} − 1)" if C_ else f"e^{ex} − 1") if ex>1 else (f"{C_}(e − 1)" if C_ else "e − 1"),[(f"{C_}e^{ex}" if ex>1 else f"{C_}e"),(f"{C_}(e^{ex} + 1)" if ex>1 else f"{C_}(e + 1)"),(f"{cm*kk}(e^{ex} − 1)" if ex>1 else f"{cm*kk}(e − 1)")],f"Đặt t = x{SUPm(kk)}.",[f"dt = {kk}x{SUPm(kk-1)} dx; ∫₀^{ex} eᵗ dt = e^{ex} − 1."],"Đổi cận khi đổi biến."))
 
     # 46 max |z|
-    a10,b10=g.c([(3,4),(5,12),(8,15),(7,24)]);m10=g.i(1,5);a10,b10=a10*m10,b10*m10;rr2=g.i(1,9)
+    a10,b10=g.c([(3,4),(5,12),(8,15),(7,24),(20,21),(9,40)]);m10=g.i(1,10);a10,b10=a10*m10,b10*m10;rr2=g.i(1,20)
+    if g.i(0,1): a10,b10=b10,a10
     A(g.MC("Đại số","Số phức",f"Số phức z thỏa |z − {a10} − {b10}i| = {rr2}. Giá trị lớn nhất của |z| bằng",str(int(math.hypot(a10,b10))+rr2),[str(int(math.hypot(a10,b10))-rr2),str(int(math.hypot(a10,b10))),str(a10+b10+rr2)],"Tập hợp z là đường tròn.",[f"|z|max = OI + R = {int(math.hypot(a10,b10))} + {rr2}."],"Max = OI + R, min = |OI − R|."))
     # 47 khối hộp
     l,w,hh=g.i(2,9),g.i(2,9),g.i(2,9)
